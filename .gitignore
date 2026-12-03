@@ -59,6 +59,7 @@ main.zip
 # Environment files
 .env
 .env.*
+!.env.hostinger.example
 
 # Vercel build output
 artifacts/api-server/_vercel_build/

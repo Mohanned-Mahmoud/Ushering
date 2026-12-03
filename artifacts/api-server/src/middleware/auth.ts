@@ -12,13 +12,9 @@ declare global {
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
-  let token = req.cookies?.token;
-  if (!token) {
-    const header = req.headers.authorization;
-    if (header?.startsWith("Bearer ")) {
-      token = header.slice(7);
-    }
-  }
+  const header = req.headers.authorization;
+  const bearer = header?.startsWith("Bearer ") ? header.slice(7).trim() : "";
+  const token = bearer || req.cookies?.token;
 
   if (!token) {
     res.status(401).json({ error: "Unauthorized" });
